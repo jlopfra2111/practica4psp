@@ -35,7 +35,7 @@ Script SQL: [`sql/01_club_running.sql`](sql/01_club_running.sql).
 ## Tecnologías
 NetBeans 31 · JDK 21 · PostgreSQL 17 (Docker) · Librerías en `lib/`:
 - `LGoodDatePicker-11.3.0.jar` (DatePicker)
-- `postgresql.jar` (driver JDBC de PostgreSQL, versión 42.x)
+- `postgresql.jar` (driver JDBC de PostgreSQL 42.7.15)
 
 ## Cómo ejecutarla
 1. Arrancar la BD con Docker Compose (crea la BD y carga el script la primera vez):
@@ -94,6 +94,14 @@ Parar la BD: `docker compose stop` · Borrarla con sus datos: `docker compose do
 |---|---|---|
 | ![Inicio](docs/inicio.png) | ![Login](docs/login.png) | ![Acerca de](docs/acercade.png) |
 
+**Resumen** (datos del corredor con foto, campo calculado y JTable de carreras)
+
+![Resumen](docs/resumen.png)
+
+**Detalle** (navegación sobre el ResultSet y fecha con DatePicker)
+
+![Detalle](docs/detalle.png)
+
 ## Decisiones de diseño
 - **Imagen en disco:** la BD guarda solo el nombre del fichero (`corFoto`) y las fotos están en `fotos/`.
   Así la BD es más ligera, el script SQL se lee fácilmente y las fotos se ven en el repositorio.
@@ -115,8 +123,7 @@ Parar la BD: `docker compose stop` · Borrarla con sus datos: `docker compose do
 - [x] Paso 2 – Modelo (POJO Corredor y Carrera)
 - [x] Paso 3 – Controlador: ConexionBD, DAOs y DAOException
 - [x] Paso 4 – Vista: menú, login, detalle, resumen y Acerca de
-- [ ] Pruebas completas contra la BD en Docker y capturas de detalle y resumen
-- [ ] Añadir el driver `lib/postgresql.jar`
+- [x] Paso 5 – Pruebas contra PostgreSQL: login, navegación, guardar, alta, baja, calcular y resumen
 
 Voluntarias realizadas:
 - [x] Contraseñas con hash

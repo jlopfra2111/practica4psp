@@ -1,0 +1,21 @@
+# Base de datos de la práctica 4 en un contenedor Docker (PostgreSQL 17).
+# Arranque:  docker compose up -d
+# Al crear el volumen por primera vez se ejecuta sql/01_club_running.sql
+services:
+  postgresql:
+    image: postgres:17
+    container_name: club_running_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      # Contraseña de ejemplo para la práctica en local. Se puede cambiar con un fichero .env
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-admin1234}
+      POSTGRES_DB: club_running
+    ports:
+      - "5432:5432"
+    volumes:
+      - club_running_datos:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  club_running_datos:

@@ -1,0 +1,22 @@
+// Esquema E/R de la BD club_running (fuente del diagrama docs/er.png)
+// Generar la imagen: dot -Tpng docs/er.dot -o docs/er.png
+digraph ER {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad="0.3", nodesep="0.6"];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=11];
+
+  corredor [shape=box, style="filled,bold", fillcolor="#dbe9f6", label="CORREDOR"];
+  carrera  [shape=box, style="filled,bold", fillcolor="#fde8cf", label="CARRERA"];
+  corre    [shape=diamond, style=filled, fillcolor="#eeeeee", label="corre"];
+
+  node [shape=ellipse, style=filled, fillcolor="white"];
+  c1 [label=<<u>corNumero</u>>]; c2 [label="corUsuario"]; c3 [label="corContrasena"];
+  c4 [label="corNombre"]; c5 [label="corFoto"]; c6 [label="corKmTotales\n(calculado)", style="dashed"];
+  r1 [label=<<u>carNumero</u>>]; r2 [label="carNombre"]; r3 [label="carDistancia"];
+  r4 [label="carFecha"]; r5 [label="carTiempo"];
+
+  {c1 c2 c3 c4 c5 c6} -> corredor [arrowhead=none];
+  carrera -> {r1 r2 r3 r4 r5} [arrowhead=none];
+  corredor -> corre [arrowhead=none, label="1"];
+  corre -> carrera  [arrowhead=none, label="N"];
+}

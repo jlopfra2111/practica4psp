@@ -1,0 +1,5 @@
+# Copia este fichero como db.properties y cambia los valores si hace falta.
+# db.properties NO se sube a git (está en .gitignore).
+db.url=jdbc:postgresql://localhost:5432/club_running
+db.usuario=admin
+db.contrasena=admin1234
